@@ -29,7 +29,8 @@ If `Use Groups` is on, then selected stock has no real meaning ( it should displ
 
 ### Reference stocks
 
-Stocks added to reference are included in the graph in any case. They aren't effect 
+Stocks added to reference are included in the graph in any case. They aren't effected by filters , or unite options. 
+
 
 ### Filter range 
 The filter ranges filters selected stocks based on either top X in terms of maximum (i.e. top 3 best), 
