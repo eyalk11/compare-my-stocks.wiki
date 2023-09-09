@@ -1,14 +1,25 @@
 
-This app was designed to be intuitive. However, some things are not trivial to understand. 
+This app was designed to be intuitive. However, there are subtleties,and some things are not trivial to understand. 
  
 ### What not working 
 
 Earnings mode is probably completely broken. As well as theoritical profit. 
+I got occasional crashes of pyside6 in python 3.9.6. Will check it further. 
 
 
+### Adjusting for currency 
+![image](https://github.com/eyalk11/compare-my-stocks/assets/72234965/e24d57de-285f-4baa-8995-4d31aa432666)
+For every stock, historical prices are kept both in the original currency and in base currency (Usually usd). 
+
+There are 3 modes : 
+Not selected - all prices are in in their respective currencies. As usual. 
+Partially selected (as in the image) - Everything is in base currency. Current Currency is ignored. 
+Fully converted - If current currency is different than base currency, it adjusts the prices based on current rates. 
 
 ### Percentage and Percentage Diff 
-It has meaning only when doing comparison. For each selected stock , it calculates the difference between the percentage the reference stock was changed and the reference stock `X% - REF%` .   
+
+It has meaning only when doing comparison. For each selected stock , it calculates the difference between the percentage the reference stock was changed and the reference stock `X% - REF%` .   When percentage mode describes `X/X0 / ( REF / REF0) ` as percentage. 
+  
 
 
 ### Use groups
