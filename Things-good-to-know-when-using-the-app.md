@@ -8,12 +8,12 @@ The caches allows us not to process everything from scratch and to keep historic
 They are pickled dictionaries basically(so if the python version is changed drastically, or the package is updated, it might not work).  
 
 Each cache has cache usage variable ( UseCache or Use) that has 3 options:
-* !UseCache FORCEUSE 
+* `!UseCache FORCEUSE `
    always use the cache
-* !UseCache USEIFAVAILABLE 
+* `!UseCache USEIFAVAILABLE` 
    Use only if cache date is newer than MaxCacheTimeSpan or CacheSpan . 
    These get timedelta objects.
-* !UseCache DONT
+* `!UseCache DONT`
    Dont use cache 
 
 However, transactions are always combined from IB and MyStock into one transaction dictionary. 
