@@ -3,11 +3,12 @@ This app was designed to be intuitive. However, there are subtleties, and some t
  
 ### Caches
 
-There are a lot of caches: caches for input (fast and normal), and caches for transactions (IB , MyStock,StockPrices ).
+There are a lot of caches: caches for input (fast and normal), and caches for transactions (IB , MyStock,StockPrices ). <br>
 The caches allows us not to process everything from scratch and to keep historical data. 
 They are pickled dictionaries basically(so if the python version is changed drastically, or the package is updated, it might not work).  
 
 Each cache has cache usage variable ( UseCache or Use) that has 3 options:
+
 * `!UseCache FORCEUSE `
    always use the cache
 * `!UseCache USEIFAVAILABLE` 
@@ -20,16 +21,18 @@ However, transactions are always combined from IB and MyStock into one transacti
 
 #### Transaction Caches
 The MyStock cache just reflects the MyStock file, so it is nothing to worry about (unless the file is updated). 
+
 The IB contains all the transactions picked from IBFlex. Notice that IBFlex queries allows for maximum of 365 days to be saved, 
 so this cache contains aggregate information from trades and it is important to use it.   
 
+
 #### Input Caches 
 The normal input cache contains price for each date and stock , symbol info , and currencies histories. 
-Based on transactions , during the initial process it generates several dataframes that are used for fast calculations (such as total profit , and adjusted prices).
-The fast cache contains all the data the input processor needs, including the data that is based on transactions. 
-If however, transactions were added, reprocessing is needed, so it will not use the fast cache. 
-It will know this, mainly if IBFlex returns new transactions but not if MyStocks file changes. 
-So manual intervention might be required.
+
+Based on the transactions, during the initial process it generates several dataframes that are used for fast calculations (such as total profit , and adjusted prices).
+
+The fast cache contains all the data the input processor needs, including the data that is based on transactions. <br>
+If however, transactions were added, reprocessing is needed, so it will not use the fast cache. It will know this, mainly if IBFlex returns new transactions but not if MyStocks file changes. So manual intervention might be required.
 
 
 ### Adjusting for currency 
