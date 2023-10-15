@@ -4,13 +4,17 @@ This app was designed to be intuitive. However, there are subtleties, and some t
 ## UI 
 
 ### Adjusting for currency 
-![image](https://github.com/eyalk11/compare-my-stocks/assets/72234965/e24d57de-285f-4baa-8995-4d31aa432666)
-For every stock, historical prices are kept both in the original currency and in base currency (Usually usd). 
+![image](https://github.com/eyalk11/compare-my-stocks/assets/72234965/a81e548a-da56-4783-9147-076b8eaa48b5)
+
+
+For every stock, historical prices are kept both in the original currency and in home currency (Usually usd). 
+
+
 
 There are 3 modes : 
-Not selected - all prices are in in their respective currencies. As usual. 
-Partially selected (as in the image) - Everything is in base currency. Current Currency is ignored. 
-Fully converted - If current currency is different than base currency, it adjusts the prices based on current rates. 
+* _Not selected_ All prices are in in their respective original currencies. The default.
+* _Partially selected (as in the image)_ Everything is in home currency (Usually USD). Current Currency is ignored. 
+* _Fully converted_ If current currency is different than home currency, it adjusts the prices based on current rates. 
 
 ### Percentage and Percentage Diff 
 
