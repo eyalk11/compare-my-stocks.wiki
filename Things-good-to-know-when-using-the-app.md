@@ -1,10 +1,35 @@
 
-This app was designed to be intuitive. However, there are subtleties,and some things are not trivial to understand. 
+This app was designed to be intuitive. However, there are subtleties, and some things are not trivial to understand. 
  
-### What not working 
+### Caches
 
-Earnings mode is probably completely broken. As well as theoritical profit. 
-I got occasional crashes of pyside6 in python 3.9.6. Will check it further. 
+There are a lot of caches: caches for input (fast and normal), and caches for transactions (IB , MyStock,StockPrices ).
+The caches allows us not to process everything from scratch and to keep historical data. 
+They are pickled dictionaries basically(so if the python version is changed drastically, or the package is updated, it might not work).  
+
+Each cache has cache usage variable ( UseCache or Use) that has 3 options:
+* !UseCache FORCEUSE 
+   always use the cache
+* !UseCache USEIFAVAILABLE 
+   Use only if cache date is newer than MaxCacheTimeSpan or CacheSpan . 
+   These get timedelta objects.
+* !UseCache DONT
+   Dont use cache 
+
+However, transactions are always combined from IB and MyStock into one transaction dictionary. 
+
+#### Transaction Caches
+The MyStock cache just reflects the MyStock file, so it is nothing to worry about (unless the file is updated). 
+The IB contains all the transactions picked from IBFlex. Notice that IBFlex queries allows for maximum of 365 days to be saved, 
+so this cache contains aggregate information from trades and it is important to use it.   
+
+#### Input Caches 
+The normal input cache contains price for each date and stock , symbol info , and currencies histories. 
+Based on transactions , during the initial process it generates several dataframes that are used for fast calculations (such as total profit , and adjusted prices).
+The fast cache contains all the data the input processor needs, including the data that is based on transactions. 
+If however, transactions were added, reprocessing is needed, so it will not use the fast cache. 
+It will know this, mainly if IBFlex returns new transactions but not if MyStocks file changes. 
+So manual intervention might be required.
 
 
 ### Adjusting for currency 
@@ -37,3 +62,10 @@ The filter ranges filters selected stocks based on either top X in terms of maxi
 or 
 
 ![image](https://github.com/eyalk11/compare-my-stocks/assets/72234965/c8a5ba6e-babb-4736-b43a-3f908984f9f9)
+
+
+
+### What not working 
+
+Earnings mode is probably completely broken. As well as theoritical profit. 
+I got occasional crashes of pyside6 in python 3.9.6. Will check it further. 
